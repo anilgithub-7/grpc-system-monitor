@@ -13,14 +13,32 @@ message PingRequest {
 
 message PingResponse {
   string status = 1;
+  string hostname = 2;
 }
 
 message MetricRequest {
   int32 interval_seconds = 1;
+  int32 top_n = 2;               // how many top processes to send (0 = none)
 }
 
-message MetricUpdate {
+message MetricUpdate {a
   float cpu_percent = 1;
   float memory_percent = 2;
   int64 timestamp = 3;
+  // Extra vitals
+  float disk_percent = 4;        // usage of the system drive
+  float disk_free_gb = 5;
+  float net_upload_kbps = 6;     // KB/s sent since the previous sample
+  float net_download_kbps = 7;   // KB/s received since the previous sample
+  float battery_percent = 8;     // -1 when the machine has no battery
+  bool battery_plugged = 9;
+  string hostname = 10;
+  repeated ProcessInfo top_processes = 11;
+}
+
+message ProcessInfo {
+  int32 pid = 1;
+  string name = 2;
+  float cpu_percent = 3;         // share of the whole machine (0-100)
+  float memory_mb = 4;
 }
