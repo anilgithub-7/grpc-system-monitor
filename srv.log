@@ -1,0 +1,19 @@
+E1213 14:07:28.309249   29620 add_port.cc:83] Failed to add port to server: No address added out of total 1 resolved for '[::]:50051' (Failed to prepare server socket (bind: WSA Error (Only one usage of each socket address (protocol/network address/port) is normally permitted.
+ -- 10048)))
+Traceback (most recent call last):
+  File "C:\Users\bigya\AppData\Local\Temp\claude\s\208035704340\scratchpad\grpc\server\main.py", line 47, in <module>
+    serve()
+    ~~~~~^^
+  File "C:\Users\bigya\AppData\Local\Temp\claude\s\208035704340\scratchpad\grpc\server\main.py", line 40, in serve
+    server.add_insecure_port("[::]:50051")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\bigya\AppData\Local\Temp\claude\s\208035704340\scratchpad\grpc\.venv\Lib\site-packages\grpc\_server.py", line 1464, in add_insecure_port
+    return _common.validate_port_binding_result(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        address, _add_insecure_port(self._state, _common.encode(address))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\bigya\AppData\Local\Temp\claude\s\208035704340\scratchpad\grpc\.venv\Lib\site-packages\grpc\_common.py", line 179, in validate_port_binding_result
+    raise RuntimeError(_ERROR_MESSAGE_PORT_BINDING_FAILED % address)
+RuntimeError: Failed to bind to address [::]:50051; set GRPC_VERBOSITY=debug environment variable to see detailed error message.
